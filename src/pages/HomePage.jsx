@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { getPosts } from "../api/posts";
-
-function formatDate(isoString) {
-  return new Date(isoString).toLocaleDateString("vi-VN");
-}
+import { formatDate } from "../utils/formatDate";
+import { Link, useSearchParams } from "react-router";
 
 function HomePage() {
-  const [page, setPage] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageNumber = Math.max(Number(searchParams.get("page")) || 1, 1);
+  const page = pageNumber - 1;
   const [result, setResult] = useState({ page: null, data: null, error: null });
 
   useEffect(() => {
@@ -35,7 +35,11 @@ function HomePage() {
       {data.content.length === 0 && <p>Chưa có bài viết nào.</p>}
       {data.content.map((post) => (
         <article key={post.id} className="post-card">
-          <h2>{post.title}</h2>
+          <h2>
+            <Link to={`/posts/${post.id}`} state={{ fromPage: pageNumber }}>
+              {post.title}
+            </Link>
+          </h2>
           <p className="meta">
             {post.authorName} | {formatDate(post.createdAt)}
           </p>
@@ -44,13 +48,19 @@ function HomePage() {
       ))}
 
       <nav className="pagination">
-        <button onClick={() => setPage(page - 1)} disabled={page === 0}>
+        <button
+          onClick={() => setSearchParams({ page: pageNumber - 1 })}
+          disabled={page === 0}
+        >
           Trang trước
         </button>
         <span>
           Trang {data.page + 1} / {Math.max(data.totalPages, 1)}
         </span>
-        <button onClick={() => setPage(page + 1)} disabled={data.last}>
+        <button
+          onClick={() => setSearchParams({ page: pageNumber + 1 })}
+          disabled={data.last}
+        >
           Trang sau
         </button>
       </nav>

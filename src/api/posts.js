@@ -3,3 +3,11 @@ import { request } from "./client";
 export function getPosts(page = 0, size = 10) {
     return request(`/posts?page=${page}&size=${size}`);
 }
+
+export function getPost(id) {
+    return request(`/posts/${id}`);
+}
+
+export function getComments(postId) {
+    return request(`/posts/${postId}/comments`);
+}

@@ -57,3 +57,21 @@ body {
 .error {
   color: #b00020;
 }
+
+a {
+  color: #1a56db;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.site-header a,
+.post-card h2 a {
+  color: inherit;
+}
+
+.post-content {
+  white-space: pre-wrap;
+}
