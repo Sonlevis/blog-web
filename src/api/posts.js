@@ -11,3 +11,10 @@ export function getPost(id) {
 export function getComments(postId) {
     return request(`/posts/${postId}/comments`);
 }
+
+export function createComment(postId, comment) {
+    return request(`/posts/${postId}/comments`, {
+        method: "POST",
+        body: JSON.stringify(comment),
+    });
+}

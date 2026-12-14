@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useLocation } from "react-router";
 import { getComments, getPost } from "../api/posts";
 import { formatDate } from "../utils/formatDate";
+import CommentForm from "../components/CommentForm";
 
 function PostPage() {
   const { id } = useParams();
@@ -32,6 +33,10 @@ function PostPage() {
   const loading = result.id !== id;
   const { post, comments, error } = result;
 
+  function handleCommentCreated(comment) {
+    setResult((old) => ({ ...old, comments: [comment, ...old.comments] }));
+  }
+
   if (loading) return <p>Đang tải...</p>;
   if (error) return <p className="error">Không tải được bài viết: {error}</p>;
 
@@ -48,6 +53,7 @@ function PostPage() {
       </article>
 
       <h2>Bình luận ({comments.length})</h2>
+      <CommentForm key={id} postId={id} onCreated={handleCommentCreated} />
       {comments.length === 0 && <p>Chưa có bình luận nào.</p>}
       {comments.map((comment) => (
         <div key={comment.id} className="post-card">

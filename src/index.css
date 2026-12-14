@@ -75,3 +75,31 @@ a:hover {
 .post-content {
   white-space: pre-wrap;
 }
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comment-form input,
+.comment-form textarea {
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.comment-form textarea {
+  resize: vertical;
+}
+
+.comment-form button {
+  align-self: flex-start;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.comment-form .error {
+  margin: 0;
+}

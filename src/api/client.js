@@ -10,7 +10,8 @@ export async function request(path, options = {}) {
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.message ?? `Lỗi ${response.status}`);
+    const details = body?.error ? Object.values(body.errors).join(". ") : null;
+    throw new Error(details ?? body?.message ?? `Lỗi ${response.status}`);
   }
   if (response.status === 204) {
     return null;
