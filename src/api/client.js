@@ -1,16 +1,20 @@
+import { getAuth } from "../auth/authStorage";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function request(path, options = {}) {
   const { headers, ...rest } = options;
+  const auth = getAuth();
   const response = await fetch(`${API_URL}${path}`, {
     ...rest,
-    headers: { "Content-Type": "application/json", ...headers },
+    headers: { "Content-Type": "application/json",
+    ...(auth && { Authorization: `Bearer ${auth.token}` }),
+    ...headers },
   });
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const details = body?.error ? Object.values(body.errors).join(". ") : null;
+    const details = body?.errors ? Object.values(body.errors).join(". ") : null;
     throw new Error(details ?? body?.message ?? `Lỗi ${response.status}`);
   }
   if (response.status === 204) {

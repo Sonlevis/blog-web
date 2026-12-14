@@ -103,3 +103,22 @@ a:hover {
 .comment-form .error {
   margin: 0;
 }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.user-menu button {
+  padding: 4px 12px;
+  cursor: pointer;
+}
