@@ -12,6 +12,10 @@ export async function request(path, options = {}) {
     ...headers },
   });
 
+  if (response.status === 401 && auth && !path.startsWith("/auth/")) {
+    throw new Error("Phiên đăng nhập đã hết hạn. Hãy sao chép nội dung đang viết, đăng xuất rồi đăng nhập lại.");
+  }
+
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     const details = body?.errors ? Object.values(body.errors).join(". ") : null;

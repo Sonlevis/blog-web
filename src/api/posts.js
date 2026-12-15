@@ -1,6 +1,6 @@
 import { request } from "./client";
 
-export function getPosts(page = 0, size = 10) {
+export function getPosts(page = 0, size = 5) {
     return request(`/posts?page=${page}&size=${size}`);
 }
 
@@ -17,4 +17,20 @@ export function createComment(postId, comment) {
         method: "POST",
         body: JSON.stringify(comment),
     });
+}
+
+export function createPost(post) {
+    return request("/posts", { method: "POST", body: JSON.stringify(post) });
+}
+
+export function updatePost(id, post) {
+    return request(`/posts/${id}`, { method: "PUT", body: JSON.stringify(post) });
+}
+
+export function deletePost(id) {
+    return request(`/posts/${id}`, {method: "DELETE" });
+}
+
+export function deleteComment(commentId) {
+    return request(`/comments/${commentId}`, { method: "DELETE" });
 }

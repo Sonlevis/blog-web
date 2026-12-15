@@ -122,3 +122,14 @@ a:hover {
   padding: 4px 12px;
   cursor: pointer;
 }
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-actions button {
+  padding: 4px 12px;
+  cursor: pointer;
+}
