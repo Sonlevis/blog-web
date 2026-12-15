@@ -1,16 +1,53 @@
-# React + Vite
+# Blog Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Giao diện web cho [Blog API](https://github.com/Sonlevis/blog-api): đọc bài viết, bình luận, và trang quản trị cho admin.
 
-Currently, two official plugins are available:
+## Tính năng
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Danh sách bài viết có phân trang (số trang nằm trên URL, F5 hoặc nút Back vẫn đúng trang)
+- Xem chi tiết bài viết và danh sách bình luận
+- Khách gửi bình luận, không cần đăng nhập
+- Admin đăng nhập (JWT), thêm / sửa / xóa bài viết, xóa bình luận
+- Trang quản trị được chặn ở phía giao diện, và server vẫn kiểm tra quyền thật qua token
 
-## React Compiler
+## Công nghệ
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19, Vite, React Router, JavaScript, Oxlint. Không dùng thư viện UI hay thư viện gọi API, chỉ dùng `fetch`.
 
-## Expanding the Oxlint configuration
+## Chạy trên máy
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Cần Node.js và backend [blog-api](https://github.com/Sonlevis/blog-api) đang chạy ở cổng 8080.
+
+```bash
+npm install
+npm run dev
+```
+
+Tạo file `.env.development` ở thư mục gốc:
+
+```
+VITE_API_URL=http://localhost:8080/api/v1
+```
+
+Mở http://localhost:5173.
+
+Tài khoản admin để thử (dữ liệu mẫu của backend): `admin` / `admin123`.
+
+## Cấu trúc thư mục
+
+```
+src/
+  api/          gọi backend (client.js dùng chung, posts.js, auth.js)
+  auth/         lưu và đọc token trong localStorage
+  components/   thành phần dùng lại (CommentForm)
+  pages/        mỗi trang một file (HomePage, PostPage, PostFormPage, LoginPage)
+  utils/        hàm nhỏ dùng chung (formatDate)
+```
+
+## Lệnh
+
+| Lệnh            | Việc                       |
+| --------------- | -------------------------- |
+| `npm run dev`   | Chạy thử khi phát triển    |
+| `npm run build` | Đóng gói ra thư mục `dist` |
+| `npm run lint`  | Kiểm tra lỗi code          |
