@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { createPost, getPost, updatePost } from "../api/posts";
+import Button from "../components/Button";
+import Card from "../components/Card";
+import { Input, Textarea } from "../components/Fields";
 
 function PostFormPage() {
   const { id } = useParams();
@@ -52,27 +55,34 @@ function PostFormPage() {
   if (loading) return <p>Đang tải...</p>;
 
   return (
-    <form className="post-card comment-form" onSubmit={handleSubmit}>
-      <h1>{isEdit ? "Sửa bài viết" : "Viết bài mới"}</h1>
-      <input
+    <Card as="form" className="flex flex-col gap-3" onSubmit={handleSubmit}>
+      <h1 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">
+        {isEdit ? "Sửa bài viết" : "Viết bài mới"}
+      </h1>
+      <Input
         placeholder="Tiêu đề"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         maxLength={200}
         required
       />
-      <textarea
+      <Textarea
         placeholder="Nội dung"
         value={content}
         onChange={(e) => setContent(e.target.value)}
         rows={12}
         required
       />
-      {error && <p className="error">{error}</p>}
-      <button type="submit" disabled={sending}>
+      {error && <p className="text-sm text-rose-600">{error}</p>}
+      <Button
+        variant="primary"
+        type="submit"
+        disabled={sending}
+        className="self-end"
+      >
         {sending ? "Đang lưu..." : "Lưu bài"}
-      </button>
-    </form>
+      </Button>
+    </Card>
   );
 }
 export default PostFormPage;

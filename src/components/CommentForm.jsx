@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { createComment } from "../api/posts";
+import Button from "./Button";
+import Card from "./Card";
+import { Input, Textarea } from "./Fields";
 
 function CommentForm({ postId, onCreated }) {
   const [authorName, setAuthorName] = useState("");
@@ -23,26 +26,31 @@ function CommentForm({ postId, onCreated }) {
   }
 
   return (
-    <form className="post-card comment-form" onSubmit={handleSubmit}>
-      <input
+    <Card as="form" className="flex flex-col gap-3" onSubmit={handleSubmit}>
+      <Input
         placeholder="Tên của bạn"
         value={authorName}
         onChange={(e) => setAuthorName(e.target.value)}
         maxLength={100}
         required
       />
-      <textarea
+      <Textarea
         placeholder="Viết bình luận..."
         value={content}
         onChange={(e) => setContent(e.target.value)}
         maxLength={1000}
         required
       />
-      {error && <p className="error">{error}</p>}
-      <button type="submit" disabled={sending}>
+      {error && <p className="text-sm text-rose-600">{error}</p>}
+      <Button
+        variant="primary"
+        type="submit"
+        disabled={sending}
+        className="self-end"
+      >
         {sending ? "Đang gửi..." : "Gửi bình luận"}
-      </button>
-    </form>
+      </Button>
+    </Card>
   );
 }
 export default CommentForm;

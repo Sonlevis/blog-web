@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { login } from "../api/auth";
+import Button from "../components/Button";
+import Card from "../components/Card";
+import { Input } from "../components/Fields";
 
 function LoginPage({ onLogin }) {
   const [username, setUsername] = useState("");
@@ -24,26 +27,28 @@ function LoginPage({ onLogin }) {
   }
 
   return (
-    <form className="post-card comment-form" onSubmit={handleSubmit}>
-      <h1>Đăng nhập</h1>
-      <input
+    <Card as="form" className="flex flex-col gap-3" onSubmit={handleSubmit}>
+      <h1 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">
+        Đăng nhập
+      </h1>
+      <Input
         placeholder="Tên đăng nhập"
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         required
       />
-      <input
+      <Input
         type="password"
         placeholder="Mật khẩu"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
       />
-      {error && <p className="error">{error}</p>}
-      <button type="submit" disabled={sending}>
+      {error && <p className="text-sm text-rose-600">{error}</p>}
+      <Button variant="primary" type="submit" disabled={sending}>
         {sending ? "Đang đăng nhập..." : "Đăng nhập"}
-      </button>
-    </form>
+      </Button>
+    </Card>
   );
 }
 export default LoginPage;

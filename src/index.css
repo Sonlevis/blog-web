@@ -1,135 +1,26 @@
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  color: #222;
-  background: #f6f7f9;
-}
+@layer base {
+  body {
+    background:
+      linear-gradient(rgb(99 102 241 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgb(99 102 241 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+      radial-gradient(circle at 10% 0%, rgb(99 102 241 / 0.2), transparent 45%),
+      radial-gradient(circle at 90% 10%, rgb(34 211 238 / 0.2), transparent 45%),
+      #f8fafc;
+    background-attachment: fixed;
+  }
 
-.container {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 16px 48px;
-}
+  a {
+    color: var(--color-indigo-600);
+    text-underline-offset: 4px;
+  }
 
-.site-header {
-  padding: 24px 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.post-card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.post-card h2 {
-  margin: 0 0 4px;
-  font-size: 1.25rem;
-}
-
-.meta {
-  margin: 0 0 8px;
-  color: #666;
-  font-size: 0.875rem;
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.pagination button {
-  padding: 8px 16px;
-  cursor: pointer;
-}
-
-.error {
-  color: #b00020;
-}
-
-a {
-  color: #1a56db;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-.site-header a,
-.post-card h2 a {
-  color: inherit;
-}
-
-.post-content {
-  white-space: pre-wrap;
-}
-
-.comment-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.comment-form input,
-.comment-form textarea {
-  padding: 8px 12px;
-  font: inherit;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-.comment-form textarea {
-  resize: vertical;
-}
-
-.comment-form button {
-  align-self: flex-start;
-  padding: 8px 16px;
-  cursor: pointer;
-}
-
-.comment-form .error {
-  margin: 0;
-}
-
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.user-menu {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.user-menu button {
-  padding: 4px 12px;
-  cursor: pointer;
-}
-
-.admin-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.admin-actions button {
-  padding: 4px 12px;
-  cursor: pointer;
+  a:hover {
+    text-decoration: underline;
+  }
 }

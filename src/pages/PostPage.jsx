@@ -3,6 +3,8 @@ import { Link, useParams, useLocation, useNavigate } from "react-router";
 import { deleteComment, deletePost, getComments, getPost } from "../api/posts";
 import { formatDate } from "../utils/formatDate";
 import CommentForm from "../components/CommentForm";
+import Button from "../components/Button";
+import Card from "../components/Card";
 
 function PostPage({ isAdmin }) {
   const { id } = useParams();
@@ -62,48 +64,66 @@ function PostPage({ isAdmin }) {
   }
 
   if (loading) return <p>Đang tải...</p>;
-  if (error) return <p className="error">Không tải được bài viết: {error}</p>;
+  if (error)
+    return (
+      <p className="text-sm text-rose-600">Không tải được bài viết: {error}</p>
+    );
 
   return (
     <>
-      <Link to={`/?page=${fromPage}`}>← Về danh sách</Link>
+      <Link to={`/?page=${fromPage}`} className="mb-4 inline-block">
+        ← Về danh sách
+      </Link>
 
-      <article className="post-card">
-        <h1>{post.title}</h1>
-        <p className="meta">
+      <Card as="article">
+        <h1 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">
+          {post.title}
+        </h1>
+        <p className="mb-3 text-sm text-slate-500">
           {post.authorUsername} | {formatDate(post.createdAt)}
         </p>
-        <p className="post-content">{post.content}</p>
+        <p className="whitespace-pre-wrap leading-relaxed">{post.content}</p>
         {isAdmin && (
-          <div className="admin-actions">
+          <div className="mt-4 flex items-center justify-end gap-3 text-sm">
             <Link to={`/posts/${id}/edit`} state={location.state}>
               Sửa bài
             </Link>
-            <button onClick={handleDeletePost}>Xóa bài</button>
+            <Button variant="danger" onClick={handleDeletePost}>
+              Xóa bài
+            </Button>
           </div>
         )}
-      </article>
+      </Card>
 
-      <h2>Bình luận ({comments.length})</h2>
+      <h2 className="mb-3 mt-8 text-xl font-semibold text-slate-900">
+        Bình luận ({comments.length})
+      </h2>
       <CommentForm key={id} postId={id} onCreated={handleCommentCreated} />
       {comments.length === 0 && <p>Chưa có bình luận nào.</p>}
       {comments.map((comment) => (
-        <div key={comment.id} className="post-card">
-          <p className="meta">
+        <Card key={comment.id}>
+          <p className="mb-3 text-sm text-slate-500">
             {comment.authorName} | {formatDate(comment.createdAt)}
           </p>
-          <p className="post-content">{comment.content}</p>
+          <p className="whitespace-pre-wrap leading-relaxed">
+            {comment.content}
+          </p>
           {isAdmin && (
-            <div className="admin-actions">
-              <button onClick={() => handleDeleteComment(comment.id)}>
+            <div className="mt-4 flex items-center gap-3 text-sm">
+              <Button
+                variant="danger"
+                onClick={() => handleDeleteComment(comment.id)}
+              >
                 Xóa
-              </button>
+              </Button>
             </div>
           )}
-        </div>
+        </Card>
       ))}
 
-      <Link to={`/?page=${fromPage}`}>← Về danh sách</Link>
+      <Link to={`/?page=${fromPage}`} className="inline-block">
+        ← Về danh sách
+      </Link>
     </>
   );
 }

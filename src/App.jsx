@@ -5,6 +5,7 @@ import { useState } from "react";
 import { clearAuth, getAuth, saveAuth } from "./auth/authStorage";
 import LoginPage from "./pages/LoginPage";
 import PostFormPage from "./pages/PostFormPage";
+import Button from "./components/Button";
 
 function App() {
   const [auth, setAuth] = useState(getAuth);
@@ -21,15 +22,31 @@ function App() {
   const isAdmin = auth?.role === "ADMIN";
 
   return (
-    <div className="container">
-      <header className="site-header">
-        <Link to="/">Blog Của Tôi</Link>
-        <nav className="user-menu">
+    <div className="mx-auto max-w-3xl px-4 pb-16">
+      <header
+        className="sticky top-4 z-10 my-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl 
+      border border-white/70 bg-white/60 px-5 py-3 shadow-lg shadow-indigo-500/10 backdrop-blur-xl"
+      >
+        <Link
+          to="/"
+          className="bg-linear-to-r from-indigo-600 to-cyan-500 bg-clip-text text-2xl 
+        font-bold text-transparent hover:no-underline"
+        >
+          Blog Của Tôi
+        </Link>
+        <nav className="flex items-center gap-3 text-sm">
           {auth ? (
             <>
               <span>Xin chào, {auth.username}</span>
-              {isAdmin && <Link to="/posts/new">Viết bài</Link>}
-              <button onClick={handleLogout}>Đăng xuất</button>
+              {isAdmin && (
+                <Link
+                  to="/posts/new"
+                  className="rounded-xl bg-indigo-50 px-3 py-1.5 font-medium hover:bg-indigo-100 hover:no-underline"
+                >
+                  Viết bài
+                </Link>
+              )}
+              <Button onClick={handleLogout}>Đăng xuất</Button>
             </>
           ) : (
             <Link to={"/login"}>Đăng nhập</Link>
