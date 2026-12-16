@@ -11,6 +11,10 @@ function PostPage({ isAdmin }) {
   const location = useLocation();
   const navigate = useNavigate();
   const fromPage = location.state?.fromPage ?? 1;
+  const fromKeyword = location.state?.fromKeyword ?? "";
+  const listParams = new URLSearchParams({ page: fromPage });
+  if (fromKeyword) listParams.set("keyword", fromKeyword);
+  const listUrl = `/?${listParams}`;
   const [result, setResult] = useState({
     id: null,
     post: null,
@@ -44,7 +48,7 @@ function PostPage({ isAdmin }) {
     if (!window.confirm("Xóa bài này? Bình luận của bài cũng bị xóa.")) return;
     try {
       await deletePost(id);
-      navigate(`/?page=${fromPage}`);
+      navigate(listUrl);
     } catch (err) {
       window.alert(err.message);
     }
@@ -71,7 +75,7 @@ function PostPage({ isAdmin }) {
 
   return (
     <>
-      <Link to={`/?page=${fromPage}`} className="mb-4 inline-block">
+      <Link to={listUrl} className="mb-4 inline-block">
         ← Về danh sách
       </Link>
 
@@ -121,7 +125,7 @@ function PostPage({ isAdmin }) {
         </Card>
       ))}
 
-      <Link to={`/?page=${fromPage}`} className="inline-block">
+      <Link to={listUrl} className="inline-block">
         ← Về danh sách
       </Link>
     </>

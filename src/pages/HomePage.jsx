@@ -4,29 +4,45 @@ import { formatDate } from "../utils/formatDate";
 import { Link, useSearchParams } from "react-router";
 import Button from "../components/Button";
 import Card from "../components/Card";
+import SearchForm from "../components/SearchForm";
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const pageNumber = Math.max(Number(searchParams.get("page")) || 1, 1);
   const page = pageNumber - 1;
-  const [result, setResult] = useState({ page: null, data: null, error: null });
+  const keyword = searchParams.get("keyword") ?? "";
+  const [result, setResult] = useState({
+    page: null,
+    keyword: "",
+    data: null,
+    error: null,
+  });
 
   useEffect(() => {
     let ignore = false;
-    getPosts(page)
+    getPosts(page, 5, keyword)
       .then((data) => {
-        if (!ignore) setResult({ page, data, error: null });
+        if (!ignore) setResult({ page, keyword, data, error: null });
       })
       .catch((err) => {
-        if (!ignore) setResult({ page: page, data: null, error: err.message });
+        if (!ignore)
+          setResult({ page, keyword, data: null, error: err.message });
       });
     return () => {
       ignore = true;
     };
-  }, [page]);
+  }, [page, keyword]);
 
-  const loading = result.page !== page;
+  const loading = result.page !== page || result.keyword !== keyword;
   const { data, error } = result;
+
+  function handleSearch(newKeyword) {
+    setSearchParams(newKeyword ? { keyword: newKeyword } : {});
+  }
+
+  function goToPage(newPage) {
+    setSearchParams(keyword ? { keyword, page: newPage } : { page: newPage });
+  }
 
   if (loading) return <p>Đang tải...</p>;
   if (error)
@@ -39,7 +55,10 @@ function HomePage() {
       <h1 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">
         Bài viết mới nhất
       </h1>
-      {data.content.length === 0 && <p>Chưa có bài viết nào.</p>}
+      <SearchForm key={keyword} keyword={keyword} onSearch={handleSearch} />
+      {data.content.length === 0 && (
+        <p>{keyword ? "Không tìm thấy bài nào." : "Chưa có bài viết nào."}</p>
+      )}
       {data.content.map((post) => (
         <Card
           as="article"
@@ -49,7 +68,7 @@ function HomePage() {
           <h2 className="mb-1 text-xl font-semibold">
             <Link
               to={`/posts/${post.id}`}
-              state={{ fromPage: pageNumber }}
+              state={{ fromPage: pageNumber, fromKeyword: keyword }}
               className="text-slate-900 hover:text-indigo-600 hover:no-underline"
             >
               {post.title}
@@ -62,19 +81,13 @@ function HomePage() {
         </Card>
       ))}
       <nav className="mt-8 flex items-center justify-center gap-4 text-sm text-slate-600">
-        <Button
-          onClick={() => setSearchParams({ page: pageNumber - 1 })}
-          disabled={page === 0}
-        >
+        <Button onClick={() => goToPage(pageNumber - 1)} disabled={page === 0}>
           Trang trước
         </Button>
         <span>
           Trang {data.page + 1} / {Math.max(data.totalPages, 1)}
         </span>
-        <Button
-          onClick={() => setSearchParams({ page: pageNumber + 1 })}
-          disabled={data.last}
-        >
+        <Button onClick={() => goToPage(pageNumber + 1)} disabled={data.last}>
           Trang sau
         </Button>
       </nav>

@@ -1,7 +1,9 @@
 import { request } from "./client";
 
-export function getPosts(page = 0, size = 5) {
-    return request(`/posts?page=${page}&size=${size}`);
+export function getPosts(page = 0, size = 5, keyword = "") {
+    const params = new URLSearchParams({ page, size });
+    if (keyword) params.set("keyword", keyword);
+    return request(`/posts?${params}`);
 }
 
 export function getPost(id) {
