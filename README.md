@@ -2,6 +2,13 @@
 
 Giao diện web cho [Blog API](https://github.com/Sonlevis/blog-api): đọc bài viết, bình luận, và trang quản trị cho admin.
 
+## Ảnh màn hình
+
+![Trang chủ](docs/home.png)
+![Trang đăng nhập](docs/login.png)
+![Trang bài viết](docs/post.png)
+![Viết bài](docs/editor.png)
+
 ## Tính năng
 
 - Danh sách bài viết có phân trang (số trang nằm trên URL, F5 hoặc nút Back vẫn đúng trang)
@@ -12,7 +19,7 @@ Giao diện web cho [Blog API](https://github.com/Sonlevis/blog-api): đọc bà
 
 ## Công nghệ
 
-React 19, Vite, React Router, JavaScript, Oxlint. Không dùng thư viện UI hay thư viện gọi API, chỉ dùng `fetch`.
+React 19, Vite, React Router, Tailwind CSS, JavaScript, Oxlint. Gọi API bằng `fetc
 
 ## Chạy trên máy
 
