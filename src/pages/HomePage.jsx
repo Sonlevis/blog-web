@@ -63,13 +63,13 @@ function HomePage() {
         <Card
           as="article"
           key={post.id}
-          className="hover:-translate-y-1 hover:shadow-indigo-500/20"
+          className="relative hover:-translate-y-1 hover:shadow-indigo-500/20"
         >
           <h2 className="mb-1 text-xl font-semibold">
             <Link
               to={`/posts/${post.id}`}
               state={{ fromPage: pageNumber, fromKeyword: keyword }}
-              className="text-slate-900 hover:text-indigo-600 hover:no-underline"
+              className="text-slate-900 hover:text-indigo-600 hover:no-underline after:absolute after:inset-0"
             >
               {post.title}
             </Link>
